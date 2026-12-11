@@ -1,0 +1,18 @@
+{
+ "chat_id": "@Huquqologiya_kurs",
+ "kazus": {
+  "photo": "kazus.png",
+  "caption": "⚖️ <b>KAZUS</b> | Mehnat huquqi | O'rtacha daraja\n\n17 yoshli Jasur kafega ofitsiant bo'lib ishga kirdi. Ish beruvchi 3 oylik dastlabki sinov muddatini belgiladi. Bir oydan so'ng Jasur «sinovdan o'tmadi» deb ishdan bo'shatildi.\n\n❓ <b>Ish beruvchi to'g'ri yo'l tutdimi?</b>\nA) Ha, sinov muddati 3 oygacha belgilanishi mumkin\nB) Ha, lekin oldin kasaba uyushmasining roziligi kerak edi\nC) Yo'q, 18 yoshga to'lmaganlarga dastlabki sinov belgilanmaydi\nD) Yo'q, sinov muddati ko'pi bilan 1 oy bo'ladi\n\n✍️ Javobingizni izohda yozing!\n\n✅ To'g'ri javob: <tg-spoiler>C. Mehnat kodeksiga ko'ra, 18 yoshga to'lmagan shaxslarni ishga qabul qilishda dastlabki sinov belgilanmaydi. Demak, Jasurni «sinovdan o'tmadi» degan asos bilan bo'shatish qonunga zid.</tg-spoiler>\n\n<a href=\"https://www.instagram.com/huquqologiya_kurs\">Instagram</a> | <a href=\"https://t.me/Huquqologiya_kurs\">Telegram</a>"
+ },
+ "quizzes": [
+  {"question": "Mehnat kodeksiga ko'ra, 16 yoshdan 18 yoshgacha bo'lgan xodimlar uchun ish vaqti haftasiga ko'pi bilan necha soat?",
+   "options": ["24 soat", "30 soat", "36 soat", "40 soat"], "correct_option_id": 2,
+   "explanation": "16–18 yoshli xodimlar uchun haftasiga 36 soatdan, 16 yoshga to'lmaganlar uchun 24 soatdan oshmaydi. Umumiy me'yor 40 soat."},
+  {"question": "Mehnat kodeksiga ko'ra, xodimga beriladigan yillik asosiy ta'tilning eng kam muddati qancha?",
+   "options": ["15 ish kuni", "21 kalendar kun", "24 kalendar kun", "30 kalendar kun"], "correct_option_id": 1,
+   "explanation": "Yillik asosiy ta'til kamida 21 kalendar kun. Ayrim toifalarga (masalan, 18 yoshga to'lmaganlarga) uzaytirilgan ta'til beriladi."},
+  {"question": "18 yoshga to'lmagan xodimlarga yillik asosiy uzaytirilgan ta'til qancha muddatga beriladi?",
+   "options": ["21 kalendar kun", "24 kalendar kun", "28 kalendar kun", "30 kalendar kun"], "correct_option_id": 3,
+   "explanation": "18 yoshga to'lmagan xodimlarga yillik asosiy uzaytirilgan ta'til 30 kalendar kun qilib beriladi."}
+ ]
+}
