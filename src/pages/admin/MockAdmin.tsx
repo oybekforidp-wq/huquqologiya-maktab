@@ -44,6 +44,7 @@ export default function MockAdmin() {
   })
   const [err, setErr] = useState('')
   const [tab, setTab] = useState<'all' | 'umumiy' | 'huquq' | 'sert'>('all')
+  const [bankMsg, setBankMsg] = useState('')
   if (q.loading) return <Spinner />
   if (q.error) return <ErrorBox text={q.error} />
   const all = q.data || []
@@ -81,6 +82,17 @@ export default function MockAdmin() {
     ...all.filter(p => p.variant === 'huquq' && p.huquq_ans).map(p => [p.code, p.name, JSON.stringify(p.huquq_ans)]),
   ])
 
+  const loadBank = async (f: File | undefined) => {
+    if (!f) return
+    setErr(''); setBankMsg('Yuklanmoqda…')
+    try {
+      const bank = JSON.parse(await f.text())
+      const { data, error } = await supabase.rpc('mock_admin_load_bank', { p_bank: bank })
+      if (error) throw new Error(error.message)
+      setBankMsg(`Yuklandi: ${(data as { items: number }).items} ta savol`)
+    } catch (x) { setBankMsg(''); setErr((x as Error).message) }
+  }
+
   const n = (f: (p: P) => boolean) => all.filter(f).length
   return (
     <div>
@@ -95,6 +107,10 @@ export default function MockAdmin() {
         <button className="btn-ghost" onClick={expParticipants}>Ishtirokchilar CSV</button>
         <button className="btn-ghost" onClick={expResults}>Natijalar CSV</button>
         <button className="btn-ghost" onClick={expHuquq}>Huquq javoblari CSV (RASH uchun)</button>
+        <label className="btn-ghost">Savollar bankini yuklash (.json)
+          <input type="file" accept=".json,application/json" className="sr-only" onChange={e => loadBank(e.target.files?.[0])} />
+        </label>
+        {bankMsg && <span className="self-center text-sm font-semibold text-green-700">{bankMsg}</span>}
       </div>
       <div className="mb-3 flex flex-wrap gap-1.5">
         {([['all', 'Hammasi'], ['umumiy', 'Umumiy'], ['huquq', 'Faqat huquq'], ['sert', 'Sertifikatlilar']] as const).map(([v, l]) => (

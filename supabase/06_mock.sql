@@ -371,3 +371,17 @@ grant execute on function public.mock_info(text), public.mock_register(text, tex
   public.mock_start(text), public.mock_save(text, jsonb), public.mock_submit(text, jsonb), public.mock_load_bank(text, jsonb)
   to anon, authenticated;
 grant execute on function public.mock_admin_verify(uuid, text, text, text) to authenticated;
+
+-- Admin sahifasidan savollar bankini yuklash (faqat admin sessiyasi)
+create or replace function public.mock_admin_load_bank(p_bank jsonb) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare c public.mock_config; tmp text := gen_random_uuid()::text; r jsonb;
+begin
+  if not is_admin() then raise exception 'forbidden'; end if;
+  select * into c from mock_config where id = 1;
+  update mock_config set load_hash = mock_hash(tmp) where id = 1;
+  r := mock_load_bank(tmp, p_bank);
+  update mock_config set load_hash = c.load_hash where id = 1;
+  return r;
+end $$;
+grant execute on function public.mock_admin_load_bank(jsonb) to authenticated;
