@@ -25,7 +25,13 @@ async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
   return data as T
 }
 
-const fmtTime = (d: Date) => d.toLocaleString('uz-UZ', { timeZone: 'Asia/Tashkent', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
+const OYLAR = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr']
+// Toshkent vaqti (UTC+5) bo'yicha: "15-dekabr, 20:00"
+function fmtTime(d: Date) {
+  const t = new Date(d.getTime() + 5 * 3600000)
+  return `${t.getUTCDate()}-${OYLAR[t.getUTCMonth()]}, ${String(t.getUTCHours()).padStart(2, '0')}:${String(t.getUTCMinutes()).padStart(2, '0')}`
+}
+const fmtHM = (d: Date) => fmtTime(d).split(', ')[1]
 function hms(ms: number) {
   const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60
   return (h ? h + ':' : '') + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0')
@@ -83,7 +89,7 @@ function Entry({ info, k, onCode }: { info: Info; k: string; onCode: (c: string)
       <div className="card p-5">
         <h1 className="m-0 font-display text-2xl font-bold">Huquqologiya mock imtihoni</h1>
         <p className="mb-0 mt-2 text-muted">
-          Boshlanish: <b className="text-ink">{fmtTime(new Date(info.start))}</b> (Toshkent vaqti). Kirish {fmtTime(new Date(info.last_entry)).split(' ').pop()} gacha.
+          Boshlanish: <b className="text-ink">{fmtTime(new Date(info.start))}</b> (Toshkent vaqti). Kirish {fmtHM(new Date(info.last_entry))} gacha.
           Umumiy test — {info.dur_umumiy} daqiqa, faqat huquq — {info.dur_huquq} daqiqa.
         </p>
       </div>
@@ -260,7 +266,7 @@ function Participant({ code, onLogout }: { code: string; onLogout: () => void })
             <div className="mt-2 text-sm text-muted">Test boshlanishiga</div>
             <div className="font-display text-5xl font-bold text-brand tabular-nums">{hms(st - now)}</div>
             <button className="btn-primary" disabled>Testni boshlash</button>
-            <p className="m-0 text-sm text-muted">Tugma {fmtTime(new Date(st))} da ochiladi. Sahifani yopmasangiz ham bo'ladi: qaytib kirsangiz kod eslab qolinadi.</p>
+            <p className="m-0 text-sm text-muted">Tugma soat {fmtHM(new Date(st))} da ochiladi. Sahifani yopmasangiz ham bo'ladi: qaytib kirsangiz kod eslab qolinadi.</p>
           </>
         ) : now <= last || me.started ? (
           <>
