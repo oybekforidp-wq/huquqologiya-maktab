@@ -33,6 +33,7 @@ const ADMIN: Item[] = [
   { to: '/admin/fanlar', label: 'Fanlar va guruhlar', icon: 'book' },
   { to: '/admin/kurs', label: 'Kurs shabloni', icon: 'book' },
   { to: '/admin/qonunlar', label: 'Qonunlar bazasi', icon: 'scale' },
+  { to: '/admin/mock', label: 'Mock imtihon', icon: 'tasks' },
   { to: '/admin/foydalanuvchilar', label: 'Foydalanuvchilar', icon: 'users' },
   { to: '/admin/reyting', label: "Ustoz reytingi", icon: 'grades' },
 ]

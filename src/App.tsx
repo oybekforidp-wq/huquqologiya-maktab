@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AuthProvider, useAuth } from './lib/auth'
 import { Layout } from './components/Layout'
 import { Spinner } from './components/ui'
@@ -19,12 +19,16 @@ import Ratings from './pages/admin/Ratings'
 import CourseTemplate from './pages/admin/CourseTemplate'
 import LawBase from './pages/admin/LawBase'
 import Assistant from './pages/Assistant'
+import Mock from './pages/Mock'
+import MockAdmin from './pages/admin/MockAdmin'
 import ParentHome from './pages/parent/ParentHome'
 import ChildPage from './pages/parent/ChildPage'
 import ParentFeedback from './pages/parent/ParentFeedback'
 
 function Gate() {
   const { session, profile, loading } = useAuth()
+  const { pathname } = useLocation()
+  if (pathname.replace(/\/$/, '') === '/mock') return <Mock />
   if (loading) return <Spinner />
   if (!session) return (
     <Routes>
@@ -62,6 +66,7 @@ function Gate() {
         {admin && <Route path="admin/reyting" element={<Ratings />} />}
         {admin && <Route path="admin/kurs" element={<CourseTemplate />} />}
         {admin && <Route path="admin/qonunlar" element={<LawBase />} />}
+        {admin && <Route path="admin/mock" element={<MockAdmin />} />}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

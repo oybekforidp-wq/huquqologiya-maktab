@@ -73,6 +73,11 @@ for (const { slug, title, description, body } of pages) {
 }
 
 const main = await readFile('dist/index.html', 'utf8')
+// Mock imtihon sahifasi 200 bilan ochilsin (Telegram havolasi uchun), qidiruvga chiqmasin
+await mkdir('dist/mock', { recursive: true })
+await writeFile('dist/mock/index.html', main
+  .replace(/<link rel="canonical"[^>]+>/, '<meta name="robots" content="noindex">')
+  .replace(/<title>[^<]*<\/title>/, '<title>Mock imtihon — Huquqologiya</title>'))
 await writeFile('dist/404.html', main.replace(
   /<link rel="canonical"[^>]+>/,
   '<meta name="robots" content="noindex">',

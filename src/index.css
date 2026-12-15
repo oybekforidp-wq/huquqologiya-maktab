@@ -43,3 +43,10 @@ input, select, textarea, button { font: inherit; }
   .ld-book { animation: none; }
   .ld-card3d, .ld-tilt { transition: none; }
 }
+
+/* ---- Mock imtihon savollari (jadvalli savollar) ---- */
+.mock-stem p { margin: 0 0 .5rem; }
+.mock-stem p:last-child { margin-bottom: 0; }
+.mock-stem .src, .mock-stem p.src { font-size: .8rem; color: var(--color-muted); }
+.mock-stem table { border-collapse: collapse; margin: .5rem 0; max-width: 100%; display: block; overflow-x: auto; font-size: .9rem; }
+.mock-stem td, .mock-stem th { border: 1px solid var(--color-line); padding: .35rem .5rem; vertical-align: top; }
