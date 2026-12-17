@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase'
 
 // Mock imtihon: /mock?k=KALIT. Hamma tekshiruv va baholash serverda (supabase/06_mock.sql).
 
-type Info = { key_ok: boolean; exam: number; start: string; now: string; last_entry: string; dur_umumiy: number; dur_huquq: number }
+type Info = { key_ok: boolean; exam: number; open?: boolean; start: string; now: string; last_entry: string; dur_umumiy: number; dur_huquq: number }
 type Login = {
   ok: boolean; err?: string; name: string; variant: 'umumiy' | 'huquq'; lang?: Lang; submitted: boolean; started: boolean
   start: string; last_entry: string; dur_min: number; now: string; certs: { subject: string; pct: number }[]; result: Result | null
@@ -164,7 +164,7 @@ function Entry({ info, k, onCode, lang, setLang }: { info: Info; k: string; onCo
       <div className="card p-5">
         <h1 className="m-0 font-display text-2xl font-bold">{t.title}</h1>
         <p className="mb-0 mt-2 text-muted">
-          {t.start}: <b className="text-ink">{fmtTime(new Date(info.start), lang)}</b> {t.tz}. {t.entryUntil(fmtHM(new Date(info.last_entry)))} {t.durs(info.dur_umumiy, info.dur_huquq)}
+          {info.open ? (lang === 'ru' ? 'Тест открыт для всех, начать можно в любое время.' : 'Test hamma uchun ochiq, istalgan vaqtda boshlashingiz mumkin.') : <>{t.start}: <b className="text-ink">{fmtTime(new Date(info.start), lang)}</b> {t.tz}. {t.entryUntil(fmtHM(new Date(info.last_entry)))}</>} {t.durs(info.dur_umumiy, info.dur_huquq)}
         </p>
       </div>
       {regOpen && (
